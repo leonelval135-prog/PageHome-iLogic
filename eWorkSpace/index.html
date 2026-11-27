@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eWorkSpace · un servicio de e-Onyx Technologies</title>
+<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Courier+Prime&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="toast" role="status"></div>
+
+<!-- LOGIN -->
+<section id="auth" class="screen">
+  <div class="auth-card">
+    <img class="auth-logo" src="img/logo.svg" alt="Logo de eWorkSpace">
+    <h1>eWorkSpace</h1>
+    <p class="by">Un servicio de <b>e-Onyx Technologies</b></p>
+    <p class="muted">Ventas, stock y números de tu negocio en un solo lugar.</p>
+    <div class="tabs"><button class="on" data-auth="in">Entrar</button><button data-auth="up">Crear cuenta</button></div>
+    <div id="a-signup" class="hidden">
+      <label>Nombre completo <span class="req">*</span><input id="a-name" type="text" autocomplete="name" placeholder="Ej. María López Hernández"></label>
+      <div class="avatar-pick">
+        <img id="a-prev" class="avatar" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d9dde6'/%3E%3Ccircle cx='32' cy='25' r='11' fill='%23fff'/%3E%3Cpath d='M10 60c2-14 12-20 22-20s20 6 22 20z' fill='%23fff'/%3E%3C/svg%3E">
+        <label class="file-btn">Foto de perfil (opcional)<input id="a-photo" type="file" accept="image/*"></label>
+        <button type="button" id="a-photo-x" class="link hidden">Quitar</button>
+      </div>
+    </div>
+    <label>Correo<input id="a-email" type="email" autocomplete="email"></label>
+    <label>Contraseña<input id="a-pass" type="password" minlength="6" autocomplete="current-password"></label>
+    <button id="a-go" class="btn">Entrar</button>
+    <p id="a-msg" class="muted"></p>
+  </div>
+</section>
+
+<!-- CREANDO ESTANCIA -->
+<div id="creating" class="hidden" role="status" aria-live="polite">
+  <div class="cr-box">
+    <div class="cr-orb"><i></i><i></i><i></i><span>✦</span></div>
+    <h2>Creando tu estancia personalizada</h2>
+    <p id="cr-step" class="muted">Preparando todo…</p>
+    <div class="cr-bar"><b id="cr-fill"></b></div>
+    <ul id="cr-list"></ul>
+  </div>
+</div>
+
+<!-- ELEGIR RUBRO -->
+<section id="onboard" class="screen hidden">
+  <div class="onb">
+    <h2>Cuéntanos de tu negocio</h2>
+    <label>Nombre del negocio<input id="o-name" placeholder="Ej. Abarrotes Doña Mary"></label>
+    <h3>¿Cuál es tu rubro?</h3>
+    <div id="o-rubros" class="grid-pick"></div>
+    <div id="o-subwrap" class="hidden"><h3>¿Qué tipo de tienda es?</h3><div id="o-subs" class="grid-pick small"></div></div>
+    <button id="o-save" class="btn">Empezar</button>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="app" class="hidden">
+  <aside>
+    <div class="brand"><img class="side-logo" src="img/logo.svg" alt="Logo de eWorkSpace"><b>eWorkSpace</b><small class="by-side">Un servicio de e-Onyx Technologies</small><div class="me"><img id="me-img" class="avatar sm hidden" alt=""><span id="me-name"></span></div><span id="biz-name"></span><small id="biz-rubro"></small><small id="side-folio" class="side-folio hidden"></small></div>
+    <nav id="nav"></nav><!--
+      <button data-v="dash" class="on">Resumen</button>
+      <button data-v="pos">Vender</button>
+      <button data-v="stock">Productos y stock</button>
+      <button data-v="stats">Analíticas</button>
+      <button data-v="hist">Ventas</button>
+    </nav-->
+    <button id="logout" class="link">Cerrar sesión</button>
+  </aside>
+
+  <main>
+    <section id="v-dash" class="view">
+      <h2>Resumen de hoy</h2>
+      <div id="kpis" class="kpis"></div>
+      <div class="two">
+        <div class="card" id="card-low"><h3>Stock bajo</h3><ul id="low" class="plain"></ul></div>
+        <div class="card"><h3>Últimas ventas</h3><ul id="recent" class="plain"></ul></div>
+      </div>
+    </section>
+
+    <section id="v-pos" class="view hidden">
+      <div class="pos">
+        <div>
+          <div class="row"><input id="p-search" placeholder="Buscar o escanear código…" class="search" style="flex:1"><button id="p-scan" class="btn ghost">▣ Escanear</button></div>
+          <div id="p-grid" class="products"></div>
+        </div>
+        <div class="cart card">
+          <h3>Venta actual</h3>
+          <ul id="cart" class="plain"></ul>
+          <div class="total"><span>Total</span><b id="c-total">$0.00</b></div>
+          <label id="c-ref-w" class="hidden"><span id="c-ref-l"></span><input id="c-ref" maxlength="60"></label>
+          <label id="c-tip-w" class="hidden">Propina<input id="c-tip" type="number" min="0" step="0.01" value="0"></label>
+          <label>Pago<select id="c-pay"><option>Efectivo</option><option>Tarjeta</option><option>Transferencia</option></select></label>
+          <button id="c-note" class="btn">Generar nota</button>
+          <button id="c-clear" class="link">Vaciar</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="v-stock" class="view hidden">
+      <div class="head"><h2 id="st-title">Productos y stock</h2>
+        <div class="row"><button id="st-scan" class="btn ghost">▣ Escanear</button><button id="st-new" class="btn">+ Nuevo</button><button id="preset" class="btn ghost hidden">Cargar productos típicos</button></div></div>
+      <div id="ext-warn" class="notice hidden">Para usar códigos de barras, costo y proveedor ejecuta <code>supabase/migracion_inventario.sql</code> en Supabase (SQL Editor).</div>
+      <div id="brand-warn" class="notice hidden">Para guardar la <b>marca</b> de los productos ejecuta <code>supabase/migracion_marcas.sql</code> en Supabase (SQL Editor).</div>
+      <div id="st-kpis" class="kpis"></div>
+      <div class="card tools">
+        <input id="s-search" class="search" placeholder="Buscar por nombre, marca, código o SKU…  ( / )">
+        <div class="row"><div id="st-chips" class="chips"></div>
+          <select id="st-sort"><option value="name">Ordenar: nombre</option><option value="stock">Menor stock primero</option><option value="price">Mayor precio</option><option value="margin">Mayor margen</option></select></div>
+        <div id="st-cats" class="chips"></div>
+      </div>
+      <div class="tablewrap" style="margin-top:1rem"><table><thead><tr><th>Producto</th><th>Precio</th><th>Existencia</th><th></th></tr></thead><tbody id="s-body"></tbody></table></div>
+    </section>
+
+    <section id="v-expiry" class="view hidden">
+      <h2>Caducidades</h2><p class="muted">Productos con fecha, de la más próxima a la más lejana.</p>
+      <div class="tablewrap"><table><thead><tr><th>Producto</th><th>Caduca</th><th>Existencia</th><th>Estado</th></tr></thead><tbody id="x-body"></tbody></table></div>
+    </section>
+
+    <section id="v-stats" class="view hidden">
+      <div class="head"><h2>Analíticas</h2>
+        <select id="range"><option value="7">7 días</option><option value="14">14 días</option><option value="30" selected>30 días</option></select></div>
+      <div id="s-kpis" class="kpis"></div>
+      <div class="two"><div class="card"><h3>Ventas por día</h3><canvas id="ch-days"></canvas></div>
+        <div class="card"><h3>Más vendidos</h3><canvas id="ch-top"></canvas></div></div>
+      <div class="two"><div class="card"><h3>Formas de pago</h3><canvas id="ch-pay"></canvas></div>
+        <div class="card"><h3>Ventas por hora</h3><canvas id="ch-hour"></canvas></div></div>
+    </section>
+
+    <section id="v-cut" class="view hidden">
+      <div class="head"><h2>Corte</h2></div>
+      <p class="muted">Elige el periodo y descarga el corte completo en PDF, con el sello de e-Onyx Technologies.</p>
+      <div class="card cut-box">
+        <div class="cut-range">
+          <label>Desde<input id="cut-from" type="date"></label>
+          <label>Hasta<input id="cut-to" type="date"></label>
+        </div>
+        <div id="cut-chips" class="chips">
+          <button class="chip" data-p="today">Hoy</button><button class="chip" data-p="yesterday">Ayer</button>
+          <button class="chip" data-p="7">Últimos 7 días</button><button class="chip" data-p="month">Este mes</button>
+          <button class="chip" data-p="lastmonth">Mes pasado</button>
+        </div>
+        <label class="check"><input id="cut-detail" type="checkbox" checked> Incluir el detalle de cada venta (ticket por ticket)</label>
+        <div class="row"><button id="cut-pdf" class="btn">⬇ Descargar corte en PDF</button><span id="cut-msg" class="muted"></span></div>
+      </div>
+      <div id="cut-kpis" class="kpis"></div>
+      <div class="two">
+        <div class="card"><h3>Por forma de pago</h3><ul id="cut-pay" class="plain"></ul></div>
+        <div class="card"><h3>Lo más vendido del periodo</h3><ul id="cut-top" class="plain"></ul></div>
+      </div>
+    </section>
+
+    <section id="v-hist" class="view hidden">
+      <div class="head"><h2>Historial de ventas</h2><button id="csv" class="btn ghost">Exportar CSV</button></div>
+      <div class="tablewrap"><table><thead><tr><th>Fecha</th><th>Pago</th><th>Artículos</th><th>Total</th></tr></thead><tbody id="h-body"></tbody></table></div>
+    </section>
+  </main>
+</div>
+
+<!-- Modal por peso -->
+<div id="m-weight" class="modal hidden">
+  <div class="modal-box">
+    <h3 id="w-title"></h3>
+    <p class="muted" id="w-price"></p>
+    <label>Cantidad<input id="w-qty" type="number" step="0.001" min="0"></label>
+    <label>…o cuánto dinero quiere gastar<input id="w-money" type="number" step="0.01" min="0"></label>
+    <p class="muted" id="w-calc"></p>
+    <div class="row"><button id="w-ok" class="btn">Agregar</button><button id="w-no" class="link">Cancelar</button></div>
+  </div>
+</div>
+
+<!-- Nota animada -->
+<div id="m-note" class="modal hidden">
+  <div class="ticket" id="ticket">
+    <div class="ticket-in">
+      <h3 id="t-biz"></h3>
+      <p class="tdate" id="t-date"></p>
+      <div class="dash"></div>
+      <div id="t-items"></div>
+      <div class="dash"></div>
+      <div id="t-extra"></div><div class="trow big"><span>TOTAL</span><span id="t-total"></span></div>
+      <p class="tdate" id="t-pay"></p>
+      <p class="tdate">¡Gracias por su compra!</p>
+    </div>
+    <div class="row notebtns"><button id="t-ok" class="btn">Confirmar venta</button><button id="t-no" class="link">Volver</button></div>
+  </div>
+</div>
+
+<!-- Producto -->
+<div id="m-prod" class="modal hidden"><div class="modal-box wide">
+  <h3>Producto</h3>
+  <form id="pf" class="form-grid">
+    <input type="hidden" id="f-id">
+    <label>Nombre<input id="f-name" required></label>
+    <label class="bc ext">Código de barras<span class="bcrow"><input id="f-barcode" inputmode="numeric" autocomplete="off" placeholder="Escanea o escribe"><button type="button" id="f-scan" class="mini" title="Escanear con cámara">▣</button><button type="button" id="f-gen" class="mini" title="Generar código interno">✨</button></span></label>
+    <label class="bc ext">SKU<input id="f-sku"></label>
+    <label>Categoría<span class="combo" id="cb-cat"><input id="f-cat" autocomplete="off" placeholder="Elige o escribe…"><button type="button" class="cb-btn" aria-label="Ver categorías" tabindex="-1">▾</button><ul class="cb-list hidden"></ul></span></label>
+    <label class="brand-f">Marca<span class="combo" id="cb-brand"><input id="f-brand" autocomplete="off" placeholder="Elige o escribe…"><button type="button" class="cb-btn" aria-label="Ver marcas" tabindex="-1">▾</button><ul class="cb-list hidden"></ul></span></label>
+    <label>Se vende por<select id="f-unit"></select></label>
+    <label>Precio (por unidad)<input id="f-price" type="number" step="0.01" min="0" required></label>
+    <label class="ext">Costo<input id="f-cost" type="number" step="0.01" min="0"></label>
+    <label class="stk">Existencia<input id="f-stock" type="number" step="0.001" min="0" value="0"></label>
+    <label class="stk">Avisar cuando baje de<input id="f-min" type="number" step="0.001" min="0" value="0"></label>
+    <label class="exp">Caducidad (opcional)<input id="f-exp" type="date"></label>
+    <label class="ext">Proveedor<input id="f-supplier"></label>
+    <small id="f-margin" class="muted" style="grid-column:1/-1"></small>
+    <div class="row"><button class="btn" id="f-save">Guardar producto</button><button type="button" id="f-cancel" class="link">Cancelar</button></div>
+  </form>
+</div></div>
+
+<!-- Lector por cámara -->
+<div id="m-cam" class="modal hidden"><div class="modal-box wide">
+  <h3 id="cam-title">Escanear código</h3>
+  <div id="cam-host"></div>
+  <label>O escribe / pega el código<input id="cam-manual" inputmode="numeric" autocomplete="off"></label>
+  <p id="cam-last" class="muted"></p>
+  <div class="row"><button id="cam-ok" class="btn">Usar código</button><button id="cam-x" class="link">Cerrar</button></div>
+</div></div>
+
+<!-- SUSCRIPCIÓN MENSUAL -->
+<div id="m-sub" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="sub-title">
+  <div class="modal-box sub-box">
+    <div class="sub-badge">✦ eWorkSpace</div>
+    <h3 id="sub-title">Adquiere la suscripción mensual</h3>
+    <p class="sub-price"><s id="sub-old" class="sub-old">$350.00</s> <b id="sub-price">$199.00</b> <span>MXN / mes</span></p>
+    <div class="sub-folio">
+      <small>Tu número de folio</small>
+      <b id="sub-folio" class="mono">Generando…</b>
+      <button type="button" id="sub-copy" class="mini">Copiar</button>
+    </div>
+    <p class="sub-desc">Después de realizar el pago, envía una <b>captura de pantalla de la confirmación del pago</b> al número de WhatsApp <a id="sub-wa" href="#" target="_blank" rel="noopener"><b>5658042238</b></a> junto con tu <b>número de folio</b> (el que aparece arriba) para activar tu suscripción.</p>
+    <p id="sub-err" class="sub-err hidden"></p>
+    <div class="row"><button id="sub-pay" class="btn" disabled>Pagar</button></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/rubros.js"></script>
+<script src="js/profiles.js"></script>
+<script src="js/scanner.js"></script>
+<script src="js/app.js"></script>
+<script src="js/inventory.js"></script>
+<script src="js/cut.js"></script>
+</body>
+</html>
