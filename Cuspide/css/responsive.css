@@ -1,0 +1,27 @@
+/* ---------- Tablet ---------- */
+@media (min-width:640px) {
+  .grid--cards { grid-template-columns:repeat(3, 1fr); }
+  .actions button span { display:inline; }
+  .benefits { grid-template-columns:repeat(3, 1fr); }
+  .tiles { grid-template-columns:repeat(3, 1fr); }
+  .footer__grid { grid-template-columns:repeat(4, 1fr); }
+  .slide { min-height:270px; padding-inline:56px; } .slide h2 { font-size:2.5rem; }
+}
+/* ---------- Escritorio ---------- */
+@media (min-width:1024px) {
+  .header__top { grid-template-columns:auto auto 1fr auto; grid-template-areas:"logo loc search actions"; }
+  .grid--cards { grid-template-columns:repeat(4, 1fr); }
+  .tiles { grid-template-columns:repeat(6, 1fr); }
+  .serp { display:grid; grid-template-columns:260px 1fr; gap:18px; align-items:start; }
+  .filters { display:block; margin:0; position:sticky; top:150px; }
+  .filters-toggle { display:none; }
+  .results .grid--cards { grid-template-columns:repeat(3, 1fr); }
+  .results .grid--list { grid-template-columns:1fr; }
+}
+/* Sin cristal real: fondos más opacos para mantener la legibilidad */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .card,.filters,.benefit,.tile,.toolbar { background:var(--glass-strong); }
+  .header { background:#0a0a0a; }
+}
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } html { scroll-behavior:auto; } }
+

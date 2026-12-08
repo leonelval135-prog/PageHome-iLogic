@@ -1,0 +1,16 @@
+/* ---------- Panel de vendedores ---------- */
+.sl-hero { max-width:560px; margin:30px auto; text-align:center; }
+.sl-hero label { display:grid; gap:6px; text-align:left; margin:16px 0; }
+.sl-perks { list-style:none; padding:0; display:grid; gap:8px; margin:16px 0; text-align:left; }
+.sl-list { display:grid; gap:12px; }
+.sl-item { display:flex; align-items:center; gap:14px; padding:14px; flex-wrap:wrap; transition:transform .3s var(--spring), opacity .3s; }
+.sl-item:hover { transform:translateY(-2px); }
+.sl-item.is-off { opacity:.6; }
+.sl-item .line__img { flex:none; overflow:hidden; filter:none; }
+.sl-item .line__img img { width:100%; height:100%; object-fit:cover; }
+.sl-item__info { flex:1; min-width:180px; display:grid; gap:4px; }
+.sl-item__btns { display:flex; gap:8px; flex-wrap:wrap; }
+.sl-form { display:grid; gap:20px; }
+.sl-form textarea, .sl-form select, .sl-status { font:inherit; width:100%; padding:.65rem .8rem; border-radius:var(--r-sm); border:1px solid var(--line); background:var(--field); }
+.sl-status { width:auto; }
+@media (min-width:900px) { .sl-form { grid-template-columns:1fr 300px; align-items:start; } .sl-form aside { position:sticky; top:150px; } }
