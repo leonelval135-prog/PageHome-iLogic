@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAYYA · Rueda seguro, vive más</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header class="hd">
+ <div class="top"><span><svg width="22" height="16" viewBox="0 0 24 18" fill="none" stroke="#fff" stroke-width="1.6"><path d="M1 2h13v11H1zM14 6h5l4 4v3h-9M5 16a2 2 0 100-.1M18 16a2 2 0 100-.1"/></svg>Envío gratis en compras mayores a $1,499</span>
+  <div><a href="#" id="trackb"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 22s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Seguimiento de pedido</a><a href="#footer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>Ayuda</a><i class="vs"></i><a href="#footer">Contacto</a></div></div>
+ <div class="head">
+  <a class="logo" href="#"><img src="img/logo.png" alt="SAYYA · Rueda seguro, vive más"></a>
+  <div class="search"><input id="q" placeholder="¿Qué producto estás buscando?" aria-label="Buscar producto"><button id="qb" aria-label="Buscar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></button></div>
+  <div class="user"><button id="userb"><svg width="30" height="32" viewBox="0 0 24 26" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="8" r="5.5"/><path d="M2 25c0-6 4-9 10-9s10 3 10 9z"/></svg><span id="userl">Iniciar sesión</span></button><i class="vs"></i><button id="reg">Registrarse</button>
+   <button class="cartb" id="cartb"><svg width="36" height="32" viewBox="0 0 36 32" fill="none" stroke="#fff" stroke-width="1.8"><path d="M1 3h5l4 17h18l4-12H8M14 27a2 2 0 100-.1M26 27a2 2 0 100-.1"/></svg><em id="cc">0</em><span>Carrito</span></button></div>
+  <nav id="nav"><a data-c="" class="on" href="#">Inicio</a><a data-c="Cascos" href="#">Cascos</a><a data-c="Guantes" href="#">Guantes</a><a data-c="Chamarras" href="#">Chamarras</a><a data-c="Monotrajes" href="#">Monotrajes</a><a data-c="Accesorios" href="#">Accesorios</a><a data-c="Ofertas" href="#">Ofertas</a><a href="#footer">Contacto</a></nav>
+ </div>
+</header>
+
+<section class="hero"><img id="heroimg" src="img/hero.png" alt="SAYYA · Seguridad que llega hasta tu casa">
+ <button class="hb" data-go="" aria-label="Ver catálogo"></button><button class="ha l" id="pv" aria-label="Anterior"></button><button class="ha r" id="nx" aria-label="Siguiente"></button></section>
+
+<main class="wrap">
+ <div class="cats" id="cats"></div>
+ <div class="sec"><h3 id="gt">Productos destacados</h3><a id="all">Ver todos <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6h13M9 1l5 5-5 5"/></svg></a></div>
+ <div class="grid" id="grid"></div>
+</main>
+
+<section class="perks">
+ <div><img src="img/perk1.png" alt=""><p><b>Envío gratis</b><small>En compras mayores a $1,499</small></p></div>
+ <div><img src="img/perk2.png" alt=""><p><b>Compra segura</b><small>Tus datos están protegidos</small></p></div>
+ <div><img src="img/perk3.png" alt=""><p><b>Múltiples formas de pago</b><small>Tarjetas, transferencias y más</small></p></div>
+ <div><img src="img/perk4.png" alt=""><p><b>Atención al cliente</b><small>Siempre listos para ayudarte</small></p></div>
+</section>
+<footer id="footer"><img src="img/logo-footer.png" alt="SAYYA"><span class="lema">RUEDA SEGURO, VIVE MÁS</span>
+ <nav class="fl"><a>Sobre nosotros</a><i></i><a>Términos y condiciones</a><i></i><a>Aviso de privacidad</a><i></i><a>Contacto</a></nav>
+ <img src="img/social.png" alt="Redes sociales"><span class="pas"><u></u>Pasión que nos mueve.</span></footer>
+
+<div class="ov" id="ov"><div class="modal" id="modal"></div></div>
+<aside class="drawer" id="drawer" aria-label="Carrito"></aside>
+<div class="toast" id="toast"></div>
+<script src="js/db.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
