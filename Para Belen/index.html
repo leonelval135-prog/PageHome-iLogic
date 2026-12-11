@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Para Belén</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="320" height="180"></canvas>
+  <div id="hud"><span id="sc">❤ 0/12</span><button id="mu" aria-label="Sonido">🔊</button></div>
+  <div id="dlg"><div id="dn"></div><div id="dt"></div></div>
+  <div id="hint"></div>
+  <div id="end">
+    <h2>Feliz cumpleaños, Belén</h2>
+    <p id="endp">Que este día sea tan lindo como tú 💖</p>
+    <button id="again">Volver a jugar</button>
+  </div>
+</div>
+
+<div id="ctl">
+  <div class="pad">
+    <button id="bl" aria-label="Izquierda">◀</button>
+    <button id="br" aria-label="Derecha">▶</button>
+  </div>
+  <button id="ba" aria-label="Acción">A</button>
+</div>
+
+<div id="letter">
+  <div id="paper">
+    <div class="to">Para Belén 💌</div>
+    <div id="lt"></div>
+    <button id="lc">Cerrar carta</button>
+  </div>
+</div>
+
+<div id="start">
+  <div class="crown">♛</div>
+  <h1>La princesa Belén</h1>
+  <p>Hecho especialmente para la niña de mis ojos</p>
+  <button id="go">Comenzar</button>
+  <small>Sube el volumen 🔊</small>
+</div>
+
+<div id="book">
+  <div class="bk">
+    <div class="pg" id="pg"><div class="ic" id="ic">👑</div><p id="bt"></p><div class="nx" id="nx">Toca para seguir ▶</div></div>
+    <div class="cv" id="cv"><i>♛</i><b>Había una vez...</b><small>Toca para abrir</small></div>
+  </div>
+</div>
+
+<audio id="music" src="LocoTuFormaDeSer.mp3" loop preload="auto"></audio>
+<script src="game.js"></script>
+</body>
+</html>
