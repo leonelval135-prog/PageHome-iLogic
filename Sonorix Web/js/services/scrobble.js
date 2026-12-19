@@ -1,0 +1,13 @@
+/* Sonorix Web · scrobble.js — ListenBrainz y Last.fm */
+(function () {
+  const SX = window.SX, S = SX.settings;
+  const LFM = 'https://ws.audioscrobbler.com/2.0/';
+  const sig = (p, secret) => SX.md5(Object.keys(p).filter((k) => k !== 'format').sort().map((k) => k + p[k]).join('') + secret);
+  const lfm = async (params, post) => { const c = S.get('scrobble.lfm'); const p = Object.assign({ api_key: c.key }, params); if (c.session && params.method !== 'auth.getMobileSession') p.sk = c.session; p.api_sig = sig(p, c.secret); p.format = 'json'; const body = new URLSearchParams(p); const r = await fetch(post ? LFM : LFM + '?' + body, post ? { method: 'POST', body } : undefined); return r.json(); };
+  SX.scrobble = {
+    async nowPlaying(t) { try { const lb = S.get('scrobble.lb'); if (lb.on && lb.token) fetch('https://api.listenbrainz.org/1/submit-listens', { method: 'POST', headers: { Authorization: 'Token ' + lb.token, 'Content-Type': 'application/json' }, body: JSON.stringify({ listen_type: 'playing_now', payload: [{ track_metadata: { artist_name: t.artist, track_name: t.title, release_name: t.album || undefined } }] }) }).catch(() => {}); const l = S.get('scrobble.lfm'); if (l.on && l.session) lfm({ method: 'track.updateNowPlaying', artist: t.artist, track: t.title, album: t.album || '' }, true).catch(() => {}); } catch (e) {} },
+    async submit(t, ms) { if (ms < 30000 && ms < (t.duration || 1e9) / 2) return; const ts = Math.floor((Date.now() - ms) / 1000); try { const lb = S.get('scrobble.lb'); if (lb.on && lb.token) fetch('https://api.listenbrainz.org/1/submit-listens', { method: 'POST', headers: { Authorization: 'Token ' + lb.token, 'Content-Type': 'application/json' }, body: JSON.stringify({ listen_type: 'single', payload: [{ listened_at: ts, track_metadata: { artist_name: t.artist, track_name: t.title, release_name: t.album || undefined } }] }) }).catch(() => {}); const l = S.get('scrobble.lfm'); if (l.on && l.session) lfm({ method: 'track.scrobble', artist: t.artist, track: t.title, album: t.album || '', timestamp: ts }, true).catch(() => {}); } catch (e) {} },
+    async lfmLogin(user, pass) { const c = S.get('scrobble.lfm'); const r = await lfm({ method: 'auth.getMobileSession', username: user, password: pass }, true); if (r.session) { S.set('scrobble.lfm.session', r.session.key); S.set('scrobble.lfm.user', r.session.name); S.set('scrobble.lfm.on', true); return r.session.name; } throw new Error(r.message || 'Last.fm'); },
+    async lbValidate(token) { const r = await SX.http.json('https://api.listenbrainz.org/1/validate-token?token=' + SX.enc(token)); if (!r.valid) throw new Error(SX.tr('Token no válido', 'Invalid token')); return r.user_name; },
+  };
+})();
