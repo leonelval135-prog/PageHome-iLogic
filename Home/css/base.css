@@ -1,0 +1,35 @@
+@font-face { font-family: "Outfit"; src: url("../assets/fonts/outfit-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --noche: #000000;
+  --carbon: #0d0d0d;
+  --linea: #2a2a2a;
+  --gris: #6e6e6e;
+  --plata: #d6d6d6;
+  --blanco: #ffffff;
+  --niebla: #a3a3a3;
+  --margen: clamp(1.25rem, 5vw, 5rem);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--noche); color: var(--blanco); font: 300 1.0625rem/1.6 "Outfit", system-ui, sans-serif; overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-weight: 500; line-height: 1.1; text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--blanco); outline-offset: 3px; }
+
+.boton { display: inline-block; padding: .7rem 1.5rem; border-radius: 99px; border: 1px solid var(--blanco); background: var(--blanco); color: var(--noche); font-weight: 500; text-decoration: none; transition: background .2s, color .2s; }
+.boton:hover { background: var(--plata); border-color: var(--plata); }
+.boton-linea { background: transparent; color: var(--blanco); border-color: var(--gris); }
+.boton-linea:hover { background: var(--blanco); border-color: var(--blanco); color: var(--noche); }
+
+.barra { position: absolute; z-index: 3; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: center; padding: 1.5rem var(--margen); }
+.marca img { width: 170px; }
+.barra nav { display: flex; align-items: center; gap: 2rem; }
+.barra nav a:not(.boton) { text-decoration: none; color: var(--niebla); }
+.barra nav a:not(.boton):hover { color: var(--blanco); }
+
+@media (max-width: 760px) {
+  .marca img { width: 130px; }
+  .barra nav a:not(.boton) { display: none; }
+}

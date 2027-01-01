@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ApticalLabs | Software creado en México</title>
+  <meta name="description" content="ApticalLabs es un estudio mexicano de desarrollo de software, con 10 servicios digitales.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/img/favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icono_180.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/secciones.css">
+  <link rel="stylesheet" href="css/animaciones.css">
+  <link rel="stylesheet" href="css/cristal.css">
+  <link rel="stylesheet" href="css/legal.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <div class="intro" aria-hidden="true"><img src="assets/img/isotipo_blanco.svg" alt="" width="120" height="120"><span></span></div>
+  <div class="progreso" aria-hidden="true"></div>
+  <div class="luces" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="liquido" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="ruido"/>
+      <feGaussianBlur in="ruido" stdDeviation="2" result="suave"/>
+      <feDisplacementMap in="SourceGraphic" in2="suave" scale="45" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+  <header class="barra">
+    <a class="marca" href="#inicio"><img src="assets/img/logotipo_sin_C_blanco.svg" alt="ApticalLabs"></a>
+    <nav aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#proceso">Proceso</a>
+      <a class="boton boton-linea" href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <a class="bajar" href="#servicios" aria-label="Seguir bajando"><span></span></a>
+      <div class="hero-texto">
+        <h1><span class="linea"><span>Todo conecta</span></span> <span class="linea"><span>con México</span></span></h1>
+        <p>Somos ApticalLabs, un estudio mexicano de desarrollo de software. Empezamos creando páginas web para negocios y hoy ofrecemos 10 servicios.</p>
+        <div class="acciones">
+          <a class="boton" href="#servicios">Ver servicios</a>
+          <a class="boton boton-linea" href="#contacto">Cotizar un proyecto</a>
+        </div>
+        <dl class="cifras">
+          <div><dd data-contar="10">10</dd><dt>servicios</dt></div>
+          <div><dd data-contar="3000" data-sufijo="+">3,000+</dd><dt>usuarios nuevos en Sonorix</dt></div>
+        </dl>
+      </div>
+      <canvas id="estrellas" aria-hidden="true"></canvas>
+      <canvas id="globo" role="img" aria-label="Globo terráqueo animado con líneas que salen de ciudades de todo el mundo y llegan a México"></canvas>
+    </section>
+
+    <section class="seccion" id="servicios">
+      <h2>Nuestros 10 servicios</h2>
+      <ul class="lista">
+        <li><img class="icono" src="../assets/logos/Sonorix/icon-192.png" alt="" width="40" height="40"><h3>Sonorix</h3><p>Reproductor de música con planes Premium, Personal y Amigos.</p></li>
+        <li><img class="icono" src="../assets/logos/Kinetiq/icon-192.png" alt="" width="40" height="40"><h3>Kinetiq</h3><p>Servicio de programación: creamos páginas web para negocios.</p></li>
+        <li><img class="icono" src="../assets/logos/CodX/icon-192.png" alt="" width="40" height="40"><h3>CodX</h3><p>Editor de código en línea.</p></li>
+        <li><img class="icono" src="../assets/logos/Lingram/icon-192.png" alt="" width="40" height="40"><h3>Lingram</h3><p>Traductor.</p></li>
+        <li><img class="icono" src="../assets/logos/Opticor/icon-192.png" alt="" width="40" height="40"><h3>Opticor</h3><p>Convierte imágenes PNG a JPG, SVG y otros formatos.</p></li>
+        <li><img class="icono" src="../assets/logos/Securia/icon-192.png" alt="" width="40" height="40"><h3>Securia</h3><p>Generador de contraseñas seguras.</p></li>
+        <li><img class="icono" src="../assets/logos/Vitaris/icon-192.png" alt="" width="40" height="40"><h3>Vitaris</h3><p>Generador de currículums vitae.</p></li>
+        <li><img class="icono" src="../eWorkSpace/img/logo.svg" alt="" width="40" height="40"><h3>e-WorkSpace</h3><p>Software para negocios locales.</p></li>
+        <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 19v1"/></svg><h3>QR Generador</h3><p>Genera códigos QR y códigos de barras.</p></li>
+        <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg><h3>PDF Converter</h3><p>Convierte archivos PDF a Word editable.</p></li>
+      </ul>
+    </section>
+
+    <section class="seccion nosotros" id="nosotros">
+      <h2>Acerca de nosotros</h2>
+      <p class="entrada">ApticalLabs es un estudio mexicano de desarrollo de software. Comenzamos creando páginas web para negocios y hoy ofrecemos 10 servicios, desde un reproductor de música hasta software para negocios locales.</p>
+      <div class="rumbo">
+        <article>
+          <h3>Misión</h3>
+          <p>Crear herramientas digitales sencillas y útiles que ayuden a personas y negocios a resolver su trabajo diario.</p>
+        </article>
+        <article>
+          <h3>Visión</h3>
+          <p>Ser un estudio de software mexicano reconocido por la calidad de sus productos, con presencia en América Latina y el resto del mundo.</p>
+        </article>
+      </div>
+      <h3 class="titulo-valores">Valores</h3>
+      <ul class="valores">
+        <li><h4>Sencillez</h4><p>Cada herramienta se entiende desde el primer uso.</p></li>
+        <li><h4>Calidad</h4><p>Cuidamos los detalles antes de publicar.</p></li>
+        <li><h4>Confianza</h4><p>Tratamos con respeto la información de quienes nos usan.</p></li>
+        <li><h4>Innovación</h4><p>Probamos ideas nuevas y mejoramos lo que ya funciona.</p></li>
+        <li><h4>Cercanía</h4><p>Escuchamos a cada cliente y respondemos con claridad.</p></li>
+      </ul>
+    </section>
+
+    <section class="seccion" id="proceso">
+      <h2>Cómo trabajamos tu proyecto</h2>
+      <ol class="pasos">
+        <li><div><h3>Platicamos</h3><p>Nos cuentas qué necesita tu negocio y para quién es.</p></div></li>
+        <li><div><h3>Proponemos</h3><p>Te explicamos la solución, el alcance y el costo antes de empezar.</p></div></li>
+        <li><div><h3>Construimos</h3><p>Desarrollamos y te mostramos avances para que puedas opinar.</p></div></li>
+        <li><div><h3>Publicamos</h3><p>Ponemos tu proyecto en línea y te enseñamos a usarlo.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="seccion preguntas" id="preguntas">
+      <h2>Preguntas frecuentes</h2>
+      <div>
+        <details><summary>¿Qué es ApticalLabs?</summary><div><p>Un estudio mexicano de desarrollo de software con 10 servicios.</p></div></details>
+        <details><summary>¿Hacen páginas web para negocios?</summary><div><p>Sí. Es el servicio con el que empezamos y hoy lo encuentras como Kinetiq.</p></div></details>
+        <details><summary>¿Cómo pido una cotización?</summary><div><p>Llena el formulario de contacto. Se abrirá tu correo con el mensaje listo para enviar.</p></div></details>
+        <details><summary>¿Cómo entro a un servicio?</summary><div><p>En la lista de servicios, presiona el que necesites.</p></div></details>
+      </div>
+    </section>
+
+    <section class="seccion contacto" id="contacto">
+      <div class="invita">
+        <img src="assets/img/isotipo_blanco.svg" alt="" width="96" height="96">
+        <h2>Cuéntanos tu proyecto</h2>
+        <p>Escríbenos a <a data-empresa="correo"></a></p>
+      </div>
+      <form id="formulario">
+        <label>Tu nombre<input name="nombre" required autocomplete="name"></label>
+        <label>Servicio que te interesa<select name="servicio"></select></label>
+        <label>Tu mensaje<textarea name="mensaje" rows="4" required></textarea></label>
+        <p class="simplificado"><span data-empresa="responsable"></span> (ApticalLabs), con domicilio en <span data-empresa="domicilio"></span>, usará tu nombre, correo y mensaje solo para responderte y cotizar. Puedes limitar su uso escribiendo a <a data-empresa="correo"></a>. Consulta el <a href="aviso-privacidad.html">Aviso de Privacidad</a>.</p>
+        <label class="acepto"><input type="checkbox" required> <span>He leído el Aviso de Privacidad y acepto los <a href="terminos.html">Términos y Condiciones</a>.</span></label>
+        <button class="boton" type="submit">Abrir correo</button>
+      </form>
+    </section>
+  </main>
+
+  <div class="aviso" role="status" aria-live="polite"></div>
+
+  <footer>
+    <img src="assets/img/imagotipo_horizontal_blanco.svg" alt="ApticalLabs">
+    <nav aria-label="Pie de página"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#nosotros">Nosotros</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a></nav>
+    <p>Hecho en México, 2026</p>
+    <div class="legales"><a href="aviso-privacidad.html">Aviso de Privacidad</a><a href="terminos.html">Términos y Condiciones</a><a href="cookies.html">Política de Cookies</a><button type="button" data-cookies>Configurar cookies</button></div>
+  </footer>
+
+  <script src="js/data/mundo.js"></script>
+  <script src="js/data/ciudades.js"></script>
+  <script src="js/data/enlaces.js"></script>
+  <script src="js/data/empresa.js"></script>
+  <script src="js/globo.js"></script>
+  <script src="js/animaciones.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/legal.js"></script>
+  <script src="js/cristal.js"></script>
+</body>
+</html>
