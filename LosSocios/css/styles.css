@@ -1,0 +1,309 @@
+
+        :root {
+            --glass-hi: rgba(255,255,255,0.16);
+            --glass-lo: rgba(255,255,255,0.02);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        html { scroll-padding-top: 6rem; }
+
+        body {
+            background-color: #000000;
+            background-image:
+                radial-gradient(circle at 15% 8%, rgba(10,132,255,0.08), transparent 40%),
+                radial-gradient(circle at 85% 92%, rgba(6,182,212,0.06), transparent 40%);
+        }
+
+        /* ============================================================
+           RENDIMIENTO — renderiza secciones fuera de pantalla bajo demanda
+           ============================================================ */
+        .cv-auto {
+            content-visibility: auto;
+            contain-intrinsic-size: 1px 900px;
+        }
+
+        /* El fondo "fixed" es costoso (repintado en cada scroll) y en muchos
+           móviles ni siquiera se soporta bien: se usa solo en escritorio. */
+        @media (max-width: 900px) {
+            .hero-bg { background-attachment: scroll; }
+        }
+
+        /* En pantallas pequeñas se reduce el costo de los blur/backdrop-filter
+           (uno de los mayores consumidores de GPU en móviles de gama baja). */
+        @media (max-width: 640px) {
+            .liquid-glass {
+                backdrop-filter: blur(12px) saturate(140%);
+                -webkit-backdrop-filter: blur(12px) saturate(140%);
+            }
+            .liquid-glass-distort { display: none; }
+            .liquid-glass::before { animation: none; background-position: 0% 0%; }
+            .crafting-grid-bg { background-size: 24px 24px; }
+        }
+
+        /* Personalización de barra de desplazamiento */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #000000; }
+        ::-webkit-scrollbar-thumb { background: #0a84ff; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #19d3ff; }
+
+        /* ============================================================
+           LIQUID GLASS — cristal líquido con distorsión y brillo real
+           ============================================================ */
+        .liquid-glass {
+            position: relative;
+            isolation: isolate;
+            background: linear-gradient(155deg, rgba(255,255,255,0.09), rgba(255,255,255,0.015) 45%, rgba(10,132,255,0.05));
+            backdrop-filter: blur(22px) saturate(160%);
+            -webkit-backdrop-filter: blur(22px) saturate(160%);
+            border: 1px solid rgba(255,255,255,0.14);
+            box-shadow:
+                inset 0 1px 1px rgba(255,255,255,0.3),
+                inset 0 -1px 12px rgba(0,0,0,0.35),
+                0 12px 40px rgba(0,0,0,0.45);
+        }
+        /* Capa de distorsión "líquida" detrás del cristal (no afecta al texto) */
+        .liquid-glass-distort {
+            position: absolute;
+            inset: -20%;
+            z-index: -1;
+            filter: url(#liquid-distort) blur(18px);
+            opacity: 0.55;
+            background:
+                radial-gradient(circle at 25% 30%, rgba(25,211,255,0.55), transparent 55%),
+                radial-gradient(circle at 75% 70%, rgba(34,211,238,0.35), transparent 50%);
+            pointer-events: none;
+        }
+        /* Barrido especular animado sobre el cristal */
+        .liquid-glass::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.16) 48%, rgba(255,255,255,0.05) 52%, transparent 65%);
+            background-size: 250% 250%;
+            background-position: 200% 200%;
+            animation: liquid-sheen 7s ease-in-out infinite;
+            pointer-events: none;
+            mix-blend-mode: overlay;
+        }
+        @keyframes liquid-sheen {
+            0%, 100% { background-position: 220% 220%; }
+            50% { background-position: -40% -40%; }
+        }
+
+        /* ============================================================
+           TARJETAS TILT 3D CON REFLEJO (efecto vidrio interactivo)
+           ============================================================ */
+        .tilt-card { transform-style: preserve-3d; will-change: transform; }
+        .tilt-glare {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,0.22), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 20;
+        }
+        .tilt-card:hover .tilt-glare { opacity: 1; }
+
+        /* ============================================================
+           MINECRAFT — Botones de bloque pixelados
+           ============================================================ */
+        .mc-btn {
+            image-rendering: pixelated;
+            border: 4px solid #000;
+            background: #737373;
+            box-shadow: inset -4px -4px 0px #3c3c3c, inset 4px 4px 0px #aeaeae;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .mc-btn:hover {
+            background: #8c8c8c;
+            box-shadow: inset -4px -4px 0px #4a4a4a, inset 4px 4px 0px #bebebe;
+            transform: scale(1.02);
+        }
+        .mc-btn:active {
+            box-shadow: inset 4px 4px 0px #3c3c3c, inset -4px -4px 0px #aeaeae;
+            transform: translateY(2px) scale(0.98);
+        }
+        .mc-btn-purple {
+            border: 4px solid #000;
+            background: #0a84ff;
+            box-shadow: inset -4px -4px 0px #04337a, inset 4px 4px 0px #5fdcff;
+        }
+        .mc-btn-purple:hover {
+            background: #19d3ff;
+            box-shadow: inset -4px -4px 0px #0649a8, inset 4px 4px 0px #a8f0ff;
+        }
+        .mc-btn-purple:active {
+            box-shadow: inset 4px 4px 0px #04337a, inset -4px -4px 0px #5fdcff;
+        }
+        .mc-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -60%;
+            width: 30%; height: 200%;
+            background: rgba(255, 255, 255, 0.15);
+            transform: rotate(30deg);
+            pointer-events: none;
+            animation: light-shimmer 4s infinite linear;
+        }
+        @keyframes light-shimmer {
+            0% { left: -60%; }
+            15% { left: 140%; }
+            100% { left: 140%; }
+        }
+
+        /* Slot de inventario estilo Minecraft */
+        .inv-slot {
+            background: #8b8b8b;
+            border-top: 2px solid #373737;
+            border-left: 2px solid #373737;
+            border-right: 2px solid #ffffff;
+            border-bottom: 2px solid #ffffff;
+            box-shadow: inset 2px 2px 0 rgba(0,0,0,0.25);
+            image-rendering: pixelated;
+        }
+
+        /* Barra de experiencia estilo Minecraft */
+        .xp-bar-track {
+            background: #000;
+            border: 3px solid #1a1a1a;
+            box-shadow: inset 0 0 0 1px #000;
+            image-rendering: pixelated;
+            overflow: hidden;
+        }
+        .xp-bar-fill {
+            background: linear-gradient(#8ff03e, #63c916 55%, #4ba30e);
+            box-shadow: inset 0 2px 0 rgba(255,255,255,0.4), inset 0 -3px 0 rgba(0,0,0,0.25);
+            height: 100%;
+        }
+
+        /* Textura sutil tipo mesa de crafteo (rejilla de bloques) */
+        .crafting-grid-bg {
+            background-image:
+                linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+            background-size: 34px 34px;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(6, 5, 8, 0.72), rgba(6, 5, 8, 0.95));
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .pixel-borders {
+            box-shadow:
+                0 -4px 0 -2px #121017, 0 4px 0 -2px #121017,
+                -4px 0 0 -2px #121017, 4px 0 0 -2px #121017;
+        }
+
+        /* Animaciones */
+        @keyframes splash-pulse {
+            0%, 100% { transform: scale(1) rotate(-12deg); }
+            50% { transform: scale(1.18) rotate(-10deg); filter: drop-shadow(0 0 8px #fde047); }
+        }
+        .mc-splash { animation: splash-pulse 0.65s infinite ease-in-out; }
+
+        @keyframes gentle-float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+        .animate-float { animation: gentle-float 5s infinite ease-in-out; }
+
+        @keyframes slow-pulse {
+            0%, 100% { opacity: 0.25; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(1.12); }
+        }
+        .animate-aurora { animation: slow-pulse 8s infinite ease-in-out; }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            45% { opacity: 0.7; }
+            50% { opacity: 1; }
+            72% { opacity: 0.85; }
+        }
+        .animate-flicker { animation: flicker 2.4s infinite ease-in-out; }
+
+        .blur-card-img {
+            filter: blur(4px) brightness(0.7);
+            transition: filter 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .group:hover .blur-card-img { filter: blur(0px) brightness(1.0); transform: scale(1.06); }
+
+        /* Scroll-reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            transition-delay: var(--reveal-delay, 0ms);
+        }
+        .reveal-visible { opacity: 1; transform: translateY(0); }
+
+        /* Toast de logro (Advancement) estilo Minecraft */
+        .advancement-toast {
+            background: linear-gradient(180deg, #2b2b2b, #1a1a1a);
+            border: 2px solid #000;
+            box-shadow: inset 0 0 0 2px #4a4a4a, 0 8px 24px rgba(0,0,0,0.6);
+        }
+        .advancement-icon {
+            background: #3a3a3a;
+            border: 2px solid #000;
+            box-shadow: inset 2px 2px 0 rgba(255,255,255,0.15), inset -2px -2px 0 rgba(0,0,0,0.4);
+        }
+
+        details.faq-item summary { cursor: pointer; list-style: none; }
+        details.faq-item summary::-webkit-details-marker { display: none; }
+        details.faq-item[open] .faq-chevron { transform: rotate(180deg); }
+        details.faq-item .faq-chevron { transition: transform 0.3s ease; }
+
+        /* Contador animado */
+        .count-up { font-variant-numeric: tabular-nums; }
+    
+
+.ground{height:48px;background:linear-gradient(#5cc41c 0 10px,transparent 0),conic-gradient(#7a4a26 25%,#5e371c 0 50%,#8a5730 0 75%,#6b401f 0) 0 0/24px 24px}
+.mcx section{max-width:760px;margin:auto;padding:56px 20px;text-align:center;color:#eef2f8}
+.mcx h2{font:clamp(18px,4vw,30px)/1.5 'Press Start 2P',monospace;margin-bottom:24px;text-shadow:3px 3px 0 #0a6cff}
+.mcx p{margin-bottom:16px}.mcx .d{font:12px 'Press Start 2P',monospace;color:#19d3ff}
+.mcx details{text-align:left;background:#071326;border:3px solid #000;box-shadow:inset 2px 2px 0 #2b78d8;padding:14px;margin-bottom:10px}.mcx summary{cursor:pointer;font-weight:700}
+.mcx .mc-btn{font:10px 'Press Start 2P',monospace;color:#fff;padding:10px 14px;margin:4px}
+#mine{display:grid;grid-template-columns:repeat(6,1fr);max-width:420px;margin:16px auto;border:4px solid #000}
+#mine button{aspect-ratio:1;border:0;background-size:cover;image-rendering:pixelated}#mine button:hover{filter:brightness(1.3)}
+#mine button.gone{background:#05070d!important}
+.craft{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px;margin-top:16px}
+#grid{display:grid;grid-template-columns:repeat(3,58px);gap:4px;padding:10px;background:#8b8b8b;border:4px solid #000}
+#grid span{height:58px;background:#555;border:3px solid;border-color:#222 #ddd #ddd #222;display:grid;place-items:center;font:700 13px monospace}
+#grid span[data-m=M]{background:#a8743d}#grid span[data-m=P]{background:#777}#grid span[data-m=D]{background:#1fb8c4}
+#out{width:110px;height:110px;object-fit:contain}
+#xp{position:fixed;left:0;bottom:0;height:8px;width:0;background:#7ee33b;border-top:2px solid #d5ff9e;z-index:60}
+
+
+#wipe{position:fixed;inset:0;z-index:100;display:grid;grid-template:repeat(6,1fr)/repeat(10,1fr);pointer-events:none}
+#wipe i{background:#071326;border:2px solid #000;box-shadow:inset 3px 3px 0 #0a84ff55;transform:scale(0)}
+#wipe.in i{animation:bin .22s steps(4) both}#wipe.out i{animation:bout .3s steps(5) both}
+@keyframes bin{to{transform:scale(1.02)}}@keyframes bout{from{transform:scale(1.02)}to{transform:scale(0)}}
+#inicio h1{animation:land 1s cubic-bezier(.3,1.5,.5,1) .35s both}
+#inicio h1 img{filter:drop-shadow(0 0 22px #0a84ff88)}
+@keyframes land{from{opacity:0;transform:translateY(-140px) scale(1.25)}}
+header a[href^="#"]{position:relative}
+header a[href^="#"]::after{content:"";position:absolute;left:0;bottom:-6px;height:3px;width:100%;background:#19d3ff;transform:scaleX(0);transition:transform .25s steps(5)}
+header a:hover::after,header a.on::after{transform:scaleX(1)}header a.on{color:#19d3ff}
+section h2::after{content:"";display:block;margin:14px auto 0;height:8px;width:0;background:repeating-linear-gradient(90deg,#19d3ff 0 8px,#0a6cff 8px 16px);transition:width .7s steps(10) .2s}
+.reveal-visible h2::after,h2.reveal-visible::after{width:144px}
+.reveal{transform:translateY(50px) scale(.94)}.reveal-visible{transform:none}
+.mc-btn:hover{filter:drop-shadow(0 0 10px #19d3ff)}
+.faq-item{transition:transform .2s steps(3),box-shadow .2s}.faq-item:hover{transform:translateX(8px);box-shadow:0 0 20px #0a84ff66}
+.faq-item[open] p{animation:open .3s steps(5)}@keyframes open{from{opacity:0;transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){#wipe{display:none}}
