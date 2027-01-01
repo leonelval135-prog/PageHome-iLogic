@@ -1,0 +1,10 @@
+LosSocios - Página web
+Creada y administrada por ApticalLabs
+
+index.html      estructura de la página
+css/            estilos
+js/             funciones, sonidos y transiciones
+assets/img/     logos y avatar
+
+Sube todo el contenido a tu hosting respetando las carpetas.
+Necesita internet para cargar Tailwind, las fuentes y los iconos.
